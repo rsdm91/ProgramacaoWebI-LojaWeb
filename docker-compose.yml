@@ -1,0 +1,41 @@
+services:
+
+  lojaweb:
+    build: .
+    container_name: lojaweb
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: web1
+      DB_USER: postgres
+      DB_PASSWORD: "Pr0fessor"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    container_name: lojaweb-db
+
+    environment:
+      POSTGRES_DB: web1
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "Pr0fessor"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/main/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d web1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres_data:
