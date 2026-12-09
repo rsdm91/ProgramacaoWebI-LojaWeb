@@ -16,22 +16,24 @@ public class Produto {
     private String nome;
     private String descricao;
     private double preco;
+    private boolean ativo;
 
     private int qtdeEstoque;
 
-    public Produto(int id, String nome, String descricao, double preco, int quantidade) {
+    public Produto(int id, String nome, String descricao, double preco, int quantidade, boolean ativo) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;
         this.qtdeEstoque = quantidade;
+        this.ativo = ativo;
     }
 
     public int getId() {
         return this.id;
     }
 
-    public void setid(int id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -65,5 +67,13 @@ public class Produto {
 
     public void setQuantidade(int quantidade) {
         this.qtdeEstoque = quantidade;
+    }
+
+    public boolean isAtivo() {
+        return this.ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 }

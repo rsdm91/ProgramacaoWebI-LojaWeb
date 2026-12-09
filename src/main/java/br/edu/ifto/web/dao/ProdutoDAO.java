@@ -19,7 +19,7 @@ public class ProdutoDAO {
 
     public List<Produto> listarProdutos() throws SQLException {
         String sql = """
-            SELECT id, nome, descricao, preco, quantidade
+            SELECT id, nome, descricao, preco, quantidade, ativo
             FROM produto
             ORDER BY id
             """;
@@ -41,7 +41,7 @@ public class ProdutoDAO {
 
     public Produto buscarProdutoId(int id) throws SQLException {
         String sql = """
-            SELECT id, nome, descricao, preco, quantidade
+            SELECT id, nome, descricao, preco, quantidade, ativo
             FROM produto
             WHERE id = ?
             """;
@@ -68,7 +68,8 @@ public class ProdutoDAO {
         String descricao = resultSet.getString("descricao");
         double preco = resultSet.getDouble("preco");
         int quantidade = resultSet.getInt("quantidade");
+        boolean ativo = resultSet.getBoolean("ativo");
 
-        return new Produto(id, nome, descricao, preco, quantidade);
+        return new Produto(id, nome, descricao, preco, quantidade, ativo);
     }
 }

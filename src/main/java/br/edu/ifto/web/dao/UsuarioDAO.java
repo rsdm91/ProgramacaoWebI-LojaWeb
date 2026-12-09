@@ -17,7 +17,7 @@ public class UsuarioDAO {
 
     public Usuario autenticarUsuario(String email, String senha) throws SQLException {
         String sql = """
-            SELECT id, email, senha, nome
+            SELECT id, email, senha, nome, ativo
             FROM usuario
             WHERE LOWER(email) = LOWER(?)
               AND senha = ?
@@ -46,7 +46,8 @@ public class UsuarioDAO {
         String email = resultSet.getString("email");
         String senha = resultSet.getString("senha");
         String nome = resultSet.getString("nome");
+        boolean ativo = resultSet.getBoolean("ativo");
 
-        return new Usuario(id, email, senha, nome);
+        return new Usuario(id, email, senha, nome, ativo);
     }
 }

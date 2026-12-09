@@ -180,7 +180,7 @@ body {
 }
 
 .card h3,
-.card a,
+.card a:not(.btn),
 .preco {
     color: #359830;
 }
@@ -463,4 +463,53 @@ footer {
     .btn-remover {
         grid-column: 2;
     }
+}
+
+.tabela-checkout {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabela-checkout th,
+.tabela-checkout td {
+    padding: 14px 22px;
+    border-bottom: 1px solid #e2e2e2;
+    vertical-align: middle;
+}
+
+.tabela-checkout th {
+    background: #f3f7f2;
+    color: #2d2d2d;
+    font-weight: 600;
+    text-align: left;
+}
+
+.tabela-checkout th:nth-child(1),
+.tabela-checkout td:nth-child(1) {
+    width: 40%;
+    text-align: left;
+}
+
+.tabela-checkout th:nth-child(2),
+.tabela-checkout td:nth-child(2) {
+    width: 16%;
+    text-align: center;
+}
+
+.tabela-checkout th:nth-child(3),
+.tabela-checkout td:nth-child(3) {
+    width: 22%;
+    text-align: right;
+}
+
+.tabela-checkout th:nth-child(4),
+.tabela-checkout td:nth-child(4) {
+    width: 22%;
+    text-align: right;
+}
+
+.tabela-checkout tbody tr:last-child td {
+    border-bottom: none;
 }

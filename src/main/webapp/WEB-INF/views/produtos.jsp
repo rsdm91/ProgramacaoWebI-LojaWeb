@@ -70,6 +70,9 @@
     </div>
 </main>
 
-<footer><div class="container">Programação para Web I</div></footer>
+<footer><div class="container">Programação para Web I
+    <p>Aplicação iniciada em: <c:out value="${applicationScope.inicioAplicacao}" /></p>
+    <p>Sessões ativas: <c:out value="${applicationScope.sessoesAtivas.get()}" /></p>
+</div></footer>
 </body>
 </html>

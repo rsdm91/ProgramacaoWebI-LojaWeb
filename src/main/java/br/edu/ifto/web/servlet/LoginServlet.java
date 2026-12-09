@@ -10,7 +10,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-//import br.edu.ifto.web.dao.UsuarioRepository;
 import java.sql.SQLException;
 import br.edu.ifto.web.dao.UsuarioDAO;
 
@@ -31,21 +30,6 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 
-        // Recupera a sessão
-        HttpSession session = request.getSession();
-
-        // Recupera o atributo "usuario" da sessão, que é do tipo Usuario, e salva na variável "usuarioLogado"
-        Usuario usuarioLogado = (Usuario)session.getAttribute("usuario");
-
-        // Verifica se há usuário logado, para dar o tratamento adequado
-        //if(usuarioLogado!=null) {
-            //request.getRequestDispatcher("/WEB-INF/index.jsp").forward(request, response);
-        //    response.sendRedirect(
-        //        (request.getContextPath()+"/")
-        //    );
-        //    return;
-        //}
-
         // Executa o forward para o .jsp montar a página "login" de forma dinâmica
         request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
     }
@@ -57,8 +41,7 @@ public class LoginServlet extends HttpServlet {
         // Recuperação a sessão
         HttpSession session = request.getSession();
 
-        // Recupera o atributo "usuario" da sessão, que é do tipo String, e salva na variável "usuarioLogado"
-        Usuario usuarioLogado = (Usuario)session.getAttribute("usuario");
+        Usuario usuarioLogado;
 
         // Recupera atributos inseridos na requisição pelo método post
         String email = request.getParameter("email");

@@ -6,12 +6,14 @@ public class Usuario {
     private String email;
     private String senha;
     private String nome;
+    private boolean ativo;
 
-    public Usuario(int id, String email, String senha, String nome) {
+    public Usuario(int id, String email, String senha, String nome, boolean ativo) {
         this.id = id;
         this.email = email;
         this.senha = senha;
         this.nome = nome;
+        this.ativo = ativo;
     }
 
     public String getEmail() {
@@ -38,7 +40,15 @@ public class Usuario {
         return this.nome;
     }
 
-    public void setNome() {
+    public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public boolean isAtivo() {
+        return this.ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 }

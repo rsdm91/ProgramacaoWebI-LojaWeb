@@ -26,6 +26,8 @@ services:
       POSTGRES_DB: web1
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: "Pr0fessor"
+      TZ: America/Sao_Paulo
+      PGTZ: America/Sao_Paulo
 
     volumes:
       - postgres_data:/var/lib/postgresql/data

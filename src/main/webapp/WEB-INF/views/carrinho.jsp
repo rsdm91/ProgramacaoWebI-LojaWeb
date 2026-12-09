@@ -81,17 +81,22 @@
                             type="currency"
                             currencyCode="BRL" />
                 </strong></div>
+                <c:if test="${not empty sessionScope.carrinho}">
+                    <a class="btn btn-primario btn-bloco" href="<c:url value='/checkout' />">
+                        Finalizar compra
+                    </a>
+                </c:if>
             <a class="btn btn-secundario btn-bloco" href="produtos">Continuar comprando</a>
             <button class="btn btn-perigo btn-bloco" type="button">Limpar carrinho</button>
         </aside>
     </div>
 
-    <div class="aviso">
-        <strong>TODO:</strong> implemente as requisições DELETE para remover um item e limpar o carrinho. Use query string para o id, por exemplo: <code>/carrinho/itens?id=2</code>.
-    </div>
 </main>
 
-<footer><div class="container">Programação para Web I</div></footer>
+<footer><div class="container">Programação para Web I
+    <p>Aplicação iniciada em: <c:out value="${applicationScope.inicioAplicacao}" /></p>
+    <p>Sessões ativas: <c:out value="${applicationScope.sessoesAtivas.get()}" /></p>
+</div></footer>
 <!-- Scripts para executar o método "DELETE" ao clicar nos botões de remover os itens do carrinho e de limpar o carrinho -->
 <script>
     const botoesRemover = document.querySelectorAll(".btn-remover");
