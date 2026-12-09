@@ -21,7 +21,9 @@ O Docker compila o projeto com Maven, gera o arquivo WAR e inicia o Tomcat e o P
 
 4. Confira o estado dos contêineres:
 
+   ```bash
    docker compose ps
+   ```
 
    O serviço db deve aparecer como healthy, e o serviço lojaweb deve estar em execução na porta 8080.
 5. Na aba Ports do codespace, localize a porta 8080. Se ela não aparecer, clique em Add port e informe 8080.
